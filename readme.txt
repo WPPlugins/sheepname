@@ -1,25 +1,30 @@
 === Sheepname ===
 Contributors: galacticgroup
-Tags: cdn, cache, cache purge, forms, antispam
+Tags: cdn, antispam, request signing, forms, cache
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Purge the Sheepname CDN cache from the WordPress toolbar and use optional Sheepname Anti-spam on supported forms.
+Verify signed requests, protect forms with Sheepname Anti-spam, and clear your site's CDN cache from the WordPress toolbar.
 
 == Description ==
 
-Replaced an image or updated a stylesheet? Select **Purge cache** beside the sheep in the WordPress toolbar. Sheepname clears the cached files for your site's hostname so the CDN can fetch fresh copies from your server.
+Sheepname connects WordPress to [Sheepname CDN](https://sheepname.com/#home-cdn-heading). Once your site runs through the CDN, your WordPress team can use the toolbar without a Sheepname login or API key.
 
-This plugin requires [Sheepname CDN](https://sheepname.com/#home-cdn-heading) on the website you want to refresh. The toolbar needs no additional configuration. Anti-spam requires server-side form integration.
+= Request signing =
 
-* Administrators and Editors can request a purge from the dashboard or while viewing the site.
-* The plugin reads the hostname from the WordPress Site Address, including any www prefix.
-* The toolbar tells you when Sheepname accepts the request or how to resolve a problem.
-* Purges are manual. Saving a post, visiting a page or activating the plugin never triggers a purge.
+The lock beside the sheep shows whether WordPress could verify the CDN signature on the request for the current page. Administrators can check the status in **Settings > Sheepname** before deciding whether to require a valid signature on every request that reaches WordPress. Blocking is off by default.
+
+= Sheepname Anti-spam =
+
+Filter automated submissions on contact forms, signup forms and other custom forms. The `[sheepname_antispam]` shortcode displays a browser check. Your form handler must also check the result on the server before sending an email or saving a submission. See **Installation** for the PHP integration.
+
+= CDN cache =
+
+After replacing an image or updating a stylesheet, Administrators and Editors can select **Purge cache** in the toolbar. Sheepname clears cached files for the exact hostname in your Site Address, including any www prefix. The toolbar confirms when Sheepname accepts the request. Saving a post never triggers a purge.
 
 Learn more about [Sheepname CDN for WordPress](https://sheepname.com/#wordpress-cdn).
 
@@ -29,10 +34,9 @@ Already using the earlier **Sheepname CDN** package? Deactivate it before activa
 
 1. Confirm that your site's public hostname uses Sheepname CDN and serves the site over HTTPS.
 2. Install and activate **Sheepname** in WordPress.
-3. Sign in as an Administrator or Editor. Select **Purge cache** beside the sheep in the toolbar. On mobile, tap the sheep icon.
-4. Look for **Cache purge requested.** Sheepname has queued the request and it may take a moment to reach the CDN.
+3. Sign in as an Administrator or Editor to see the sheep and the signature status in the WordPress toolbar. Cache purges work without further setup.
 
-== Request signing ==
+= Set up request signing (optional) =
 
 The toolbar lock shows the current WordPress request. A closed green lock means the signature was verified. An open light lock means it is missing. An open red lock means verification failed, for example because the signature expired or the key was unavailable. The sheep's red background separately indicates a failed browser check.
 
@@ -44,13 +48,27 @@ Use the same CDN hostname for the site, admin area, webhooks and HTTP jobs. Chec
 
 Disable **Require signed requests** before switching off CDN signing. If you lose dashboard access, restore CDN signing or run `wp option delete sheepname_require_signed_requests --skip-plugins=sheepname` with WP-CLI on the site.
 
-== Sheepname Anti-spam ==
+= Add Sheepname Anti-spam to a form (optional) =
 
-Use the [sheepname_antispam] shortcode within a form. For protection, the form handler must also require `\Sheepname\CDN\Captcha::verified()` on POST before it sends mail or saves data. The shortcode alone displays the widget. WordPress checks the exact `X-Sheepname-IP-Classification: captcha` header set by Sheepname. With **Require signed requests** enabled this header must be covered by a valid signature. Restrict direct access to the origin to prevent forged headers. Keep nonce checks and submission limits enabled.
+1. Place `[sheepname_antispam]` inside the form.
+2. In the PHP handler for that form, require `\Sheepname\CDN\Captcha::verified()` to return true on POST before processing the submission. Keep your existing nonce checks and submission limits.
+3. Restrict direct access to the origin to prevent forged headers. WordPress checks the exact `X-Sheepname-IP-Classification: captcha` header set by Sheepname. With **Require signed requests** enabled, the CDN signature must cover that header.
+
+= Clear the CDN cache =
+
+Select **Purge cache** beside the sheep in the toolbar. On mobile, tap the sheep icon. When you see **Cache purge requested**, Sheepname has queued the request. It may take a moment to reach the CDN.
 
 == Frequently Asked Questions ==
 
-= Do I need access to the Sheepname account? =
+= Can I check request signatures without blocking visitors? =
+
+Yes. Enable request signing in Sheepname CDN and leave **Require signed requests** off in WordPress. Check the lock while visiting your site and dashboard. Confirm that your login page, API clients and webhooks also use the CDN before you turn on blocking.
+
+= Does Sheepname Anti-spam protect every form automatically? =
+
+No. Each form needs the widget and a server-side check. If you use a form plugin, its integration must check the result before it accepts a submission.
+
+= Do I need a Sheepname account to clear the cache? =
 
 No. A domain administrator sets up Sheepname CDN. Once it is active, WordPress proves control of the site for each purge. The plugin needs no password, access token or API key.
 
@@ -66,7 +84,7 @@ Administrators and Editors have access by default. Site owners can grant or deny
 
 Your browser could not confirm the Sheepname proxy on this hostname. When the toolbar button is visible, it makes one cookie-free GET to `/.sheepname/check`. Check the hostname, proxy routing and connection. The purge button still works independently.
 
-= Why did verification fail? =
+= Why did cache purge verification fail? =
 
 Sheepname must be able to send a public HTTPS POST request to `/wp-admin/admin-ajax.php` on this hostname without redirects or a login prompt. Check whether a firewall blocks the `sheepname_cdn_proof` action. Keep the rest of the dashboard protected.
 
@@ -101,6 +119,9 @@ Sheepname sends a random token to the read-only `sheepname_cdn_proof` action on 
 Read the [Sheepname privacy notice for purge requests](https://sheepname.com/#wordpress-cdn-privacy).
 
 == Changelog ==
+
+= 1.3.1 =
+* Update the plugin description, setup instructions and directory banner to cover request signing, form anti-spam and CDN cache controls.
 
 = 1.3.0 =
 

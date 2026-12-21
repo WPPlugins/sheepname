@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Sheepname
  * Plugin URI: https://sheepname.com/#wordpress-cdn
- * Description: Purge the Sheepname CDN cache from the toolbar and protect forms with Sheepname Anti-spam.
- * Version: 1.3.0
+ * Description: Verify signed requests, protect forms with Sheepname Anti-spam, and clear your site's CDN cache from the WordPress toolbar.
+ * Version: 1.3.1
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Sheepname
@@ -19,7 +19,7 @@ namespace Sheepname\CDN;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const ACTION  = 'sheepname_purge_cache';
 
 require_once __DIR__ . '/includes/class-proof.php';
