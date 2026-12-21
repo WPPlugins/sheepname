@@ -1,0 +1,123 @@
+/* Sheepname CDN toolbar action. Licensed under GPL-2.0-or-later. */
+#wpadminbar #wp-admin-bar-sheepname-purge-cache > .ab-item {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-lock-link {
+	display: inline-flex;
+	align-items: center;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-lock-link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-lock {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #ebeff3;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-lock-valid {
+	color: #68de7c;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-lock-error {
+	color: #ff8085;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache button {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	height: 100%;
+	padding: 0;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache.sheepname-proxy-missing > .ab-item {
+	background: #b32d2e;
+	color: #fff;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache.sheepname-proxy-missing > .ab-item:hover {
+	background: #8a2424;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache.sheepname-proxy-missing .ab-label {
+	color: #fff;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-icon {
+	width: 20px;
+	height: 20px;
+}
+
+#wpadminbar #wp-admin-bar-sheepname-purge-cache button[aria-disabled] {
+	cursor: progress;
+	opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	#wpadminbar #wp-admin-bar-sheepname-purge-cache button[aria-disabled] .sheepname-icon {
+		animation: sheepname-hop 0.8s ease-in-out infinite;
+	}
+}
+
+@keyframes sheepname-hop {
+	50% { transform: translateY(-2px); }
+}
+
+#sheepname-purge-status:not(:empty) {
+	position: fixed;
+	z-index: 99999;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+	inset-inline-end: 12px;
+	max-width: min(340px, calc(100vw - 56px));
+	padding: 10px 14px;
+	border-inline-start: 4px solid #72aee6;
+	border-radius: 2px;
+	box-shadow: 0 2px 6px #0002;
+	background: #1d2327;
+	color: #fff;
+	font: 14px / 1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#sheepname-purge-status[data-state="success"] {
+	border-color: #68de7c;
+}
+
+#sheepname-purge-status[data-state="error"] {
+	border-color: #ff8085;
+}
+
+@media (max-width: 782px) {
+	#wpadminbar #wp-toolbar #wp-admin-bar-sheepname-purge-cache {
+		display: block;
+	}
+	#wpadminbar #wp-admin-bar-sheepname-purge-cache .ab-label {
+		display: none;
+	}
+	#wpadminbar #wp-admin-bar-sheepname-purge-cache button {
+		justify-content: center;
+		width: 44px;
+	}
+	#wpadminbar #wp-admin-bar-sheepname-purge-cache .sheepname-icon {
+		width: 28px;
+		height: 28px;
+	}
+}
